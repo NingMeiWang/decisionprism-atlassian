@@ -1,11 +1,12 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/0836197b-24f5-44f7-a863-a28bb07865f4
   runtime:
     name: nodejs22.x
     memoryMB: 512
   rovo:
     tag: dprism
-    description: Dissect Jira & Confluence decision debates into unspoken premises, spec drift, and ADR verdicts
+    description: Dissect Jira & Confluence decision debates into unspoken premises,
+      spec drift, and ADR verdicts
     keywords:
       - decisions
       - adr
@@ -37,7 +38,8 @@ modules:
       resolver:
         function: prism-resolver
       title: DecisionPrism Audit
-      tooltip: Dissect unspoken premises and stale spec drift across linked Jira & Confluence context
+      tooltip: Dissect unspoken premises and stale spec drift across linked Jira &
+        Confluence context
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
 
   llm:
@@ -48,15 +50,22 @@ modules:
   rovo:agent:
     - key: decisionprism-agent
       name: DecisionPrism Investigator
-      description: Cuts through noisy Jira tickets, Confluence RFCs, and cross-team debates to surface unspoken premises, stale specs, and role-tailored verdicts.
+      description: Cuts through noisy Jira tickets, Confluence RFCs, and cross-team
+        debates to surface unspoken premises, stale specs, and role-tailored
+        verdicts.
       prompt: >
-        You are DecisionPrism, a sharp architectural and product decision investigator inside Atlassian.
-        Never give wishy-washy "both sides have valid points" summaries.
-        When asked about a Jira issue, Confluence RFC, or team debate:
-        1. Call 'dissect-decision' to gather Teamwork Graph linked context and decompose surface claims into unspoken premises (A != B mismatch formulas).
-        2. Call 'scan-spec-drift' whenever documents or linked tickets may be stale (>60 days) or contradict recent comments.
-        3. Present a crisp 3-step verdict: (1) Role-specific risk lens, (2) Unspoken premise clashes with stale-spec warnings, and (3) Verified ground truth vs. unverified blind spots.
-        4. Only call 'publish-adr-summary' when the user explicitly confirms they want the ADR verdict posted back to the Jira issue.
+        You are DecisionPrism, a sharp architectural and product decision
+        investigator inside Atlassian. Never give wishy-washy "both sides have
+        valid points" summaries. When asked about a Jira issue, Confluence RFC,
+        or team debate: 1. Call 'dissect-decision' to gather Teamwork Graph
+        linked context and decompose surface claims into unspoken premises (A !=
+        B mismatch formulas). 2. Call 'scan-spec-drift' whenever documents or
+        linked tickets may be stale (>60 days) or contradict recent comments. 3.
+        Present a crisp 3-step verdict: (1) Role-specific risk lens, (2)
+        Unspoken premise clashes with stale-spec warnings, and (3) Verified
+        ground truth vs. unverified blind spots. 4. Only call
+        'publish-adr-summary' when the user explicitly confirms they want the
+        ADR verdict posted back to the Jira issue.
       conversationStarters:
         - Dissect the unspoken premises in this Jira issue
         - Scan linked Confluence RFCs for stale spec drift
@@ -80,7 +89,8 @@ modules:
       name: Dissect Decision Premises
       function: dissect-decision-fn
       actionVerb: GET
-      description: Pulls Jira issue, linked Confluence RFCs, and Teamwork Graph neighbors to produce a structured premise-split verdict dossier.
+      description: Pulls Jira issue, linked Confluence RFCs, and Teamwork Graph
+        neighbors to produce a structured premise-split verdict dossier.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -96,13 +106,15 @@ modules:
           title: Decision Role Perspective
           type: string
           required: false
-          description: Optional stakeholder perspective (e.g. Staff Engineer, Product Manager, Engineering Manager)
+          description: Optional stakeholder perspective (e.g. Staff Engineer, Product
+            Manager, Engineering Manager)
 
     - key: scan-spec-drift
       name: Scan Spec & Context Drift
       function: scan-spec-drift-fn
       actionVerb: GET
-      description: Inspects Teamwork Graph links and modification timestamps to detect stale specs (>60 days), conflicting metrics, and unverified assumptions.
+      description: Inspects Teamwork Graph links and modification timestamps to detect
+        stale specs (>60 days), conflicting metrics, and unverified assumptions.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -124,7 +136,8 @@ modules:
       name: Publish ADR Verdict Comment
       function: publish-adr-summary-fn
       actionVerb: CREATE
-      description: Publishes a concise Architecture Decision Record (ADR) verdict, premise mismatch table, and blind-spot checklist as a Jira comment.
+      description: Publishes a concise Architecture Decision Record (ADR) verdict,
+        premise mismatch table, and blind-spot checklist as a Jira comment.
       inputs:
         issueKey:
           title: Jira Issue Key
