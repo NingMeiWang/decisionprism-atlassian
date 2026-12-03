@@ -1,4 +1,3 @@
-import { invoke } from '@forge/bridge';
 import { ENTERPRISE_DOSSIERS, getDefaultDemoDossier } from '../../../src/presets/enterpriseDossiers';
 import type {
   ContextEvidenceNode,
@@ -26,7 +25,8 @@ function isRunningInsideForgeIframe(): boolean {
 async function tryForgeInvoke<T>(fnName: string, payload?: Record<string, unknown>): Promise<T | null> {
   if (!isRunningInsideForgeIframe()) return null;
   try {
-    return (await invoke(fnName, payload)) as T;
+    const bridge = await import('@forge/bridge');
+    return (await bridge.invoke(fnName, payload)) as T;
   } catch {
     return null;
   }
