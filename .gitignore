@@ -1,0 +1,7 @@
+node_modules/
+static/prism-ui/node_modules/
+static/prism-ui/dist/
+.env
+.env.local
+.DS_Store
+*.log

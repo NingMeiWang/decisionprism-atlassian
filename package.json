@@ -1,0 +1,28 @@
+{
+  "name": "decisionprism-atlassian-forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DecisionPrism for Atlassian — Context-aware premise-split investigator & spec-drift verifier powered by Forge, Teamwork Graph, Rovo Agent, Atlassian MCP, and @forge/llm.",
+  "main": "src/index.ts",
+  "scripts": {
+    "build:ui": "npm --prefix static/prism-ui run build",
+    "dev:ui": "npm --prefix static/prism-ui run dev",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run build:ui",
+    "test": "vitest run",
+    "verify:editorial": "tsx scripts/verify-editorial-security.ts",
+    "verify:all": "npm run build && npm test && npm run verify:editorial"
+  },
+  "dependencies": {
+    "@forge/api": "^6.1.0",
+    "@forge/llm": "^1.0.0",
+    "@forge/resolver": "^1.7.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
